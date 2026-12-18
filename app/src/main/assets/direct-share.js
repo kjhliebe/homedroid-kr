@@ -145,6 +145,7 @@ const shareCopy = {
     saveError: 'Не удалось открыть файл назначения. Выберите другое место и попробуйте снова.',
     progress: '{bytes} из {total} · {rate}/с',
   },
+  ko: {"title": "직접 공유", "lead": "두 기기 모두에서 이 페이지를 연 다음, 보낼 기기를 선택하세요.", "devices": "사용 가능한 기기", "thisDevice": "이 기기: {name}", "looking": "기기 찾는 중…", "none": "이 네트워크의 다른 기기에서 직접 공유를 여세요.", "busyPeer": "{name} 사용 중", "choosePeer": "{name}에 연결", "peerLeft": "그 기기가 사용 중이거나 나갔습니다. 다시 시도하세요.", "computer": "컴퓨터 {code}", "phone": "휴대폰 {code}", "tablet": "태블릿 {code}", "browser": "브라우저 {code}", "lanHttp": "파일은 전송 중 암호화됩니다. 이 HTTP 페이지에서는 기기 신원을 확인할 수 없습니다. 신뢰하는 네트워크에서 사용하세요.", "lanOnly": "로컬 네트워크의 두 기기에서 같은 직접 공유 주소를 여세요.", "create": "초대 만들기", "join": "전송 참여", "disconnect": "연결 해제", "dashboard": "대시보드 열기", "inviteLabel": "일회용 초대 링크", "copy": "링크 복사", "copied": "초대가 복사되었습니다.", "copyManually": "초대 링크를 선택해서 복사하세요.", "https": "신뢰하는 HTTPS 주소에서 이 페이지를 여세요. 기존 HTTPS 리버스 프록시를 사용하거나 Tailscale로 대시보드의 비공개 HTTPS 주소를 켜세요.", "unsupported": "이 브라우저는 직접 파일 전송을 지원하지 않습니다. 최신 브라우저를 사용해 보세요.", "signIn": "이 주소에서 대시보드에 로그인한 다음 돌아와 초대를 만드세요.", "inviteReady": "이 링크를 다른 기기로 비공개로 보내세요. 5분 후 만료됩니다.", "inviteReceived": "이 초대에 참여해 다른 브라우저에 연결하세요.", "expired": "이 초대는 만료되었거나 이미 사용되었습니다. 새 링크를 요청하세요.", "busy": "열려 있는 초대가 너무 많습니다. 초대가 만료될 때까지 기다렸다가 다시 시도하세요.", "connecting": "기기 간 직접 경로를 찾는 중…", "connected": "직접 암호화 연결이 활성화되었습니다.", "connectedTo": "{name}에 연결됨.", "noPath": "직접 연결을 만들 수 없습니다. 두 기기가 같은 네트워크에 있고 서로 접근할 수 있는지 확인하세요.", "closed": "연결이 닫혔습니다.", "offline": "페어링을 마치려고 Homedroid에 연결하지 못했습니다. 새 초대로 시도하세요.", "protocol": "전송이 중단되었습니다. 다시 연결해 시도하세요.", "sendTitle": "파일 보내기", "receiveTitle": "받는 중인 전송", "choose": "파일 선택", "send": "보내기", "batchName": "파일 {count}개", "selectionLimit": "전송당 최대 {limit}개 파일을 선택하세요.", "accept": "수락", "decline": "거절", "download": "{name} 다운로드", "awaiting": "다른 기기의 수락을 기다리는 중…", "finishing": "다른 기기가 저장을 마치기를 기다리는 중…", "sent": "다른 기기에서 받았습니다.", "declined": "다른 기기가 전송을 거절했습니다.", "saved": "전송이 저장되었습니다.", "ready": "전송을 받았으며 다운로드할 준비가 되었습니다.", "clearDownloads": "다운로드 목록 지우기", "downloadFirst": "저장을 마친 뒤 이전 다운로드를 지우세요.", "tooLarge": "{limit}보다 많이 받으려면 디스크 저장공간이 있는 브라우저로 신뢰하는 HTTPS 주소에서 직접 공유를 여세요.", "saveError": "대상 파일을 열 수 없습니다. 다른 위치를 선택해 다시 시도하세요.", "progress": "{total} 중 {bytes} · {rate}/s"}
 };
 
 const channelName = 'homedroid-direct-share-v1';
@@ -504,7 +505,7 @@ async function signalRequest(action, body = {}, {keepalive = false, signal} = {}
 }
 
 function directShare() {
-  const locale = /^pt(?:-|$)/i.test(navigator.language) ? 'pt-BR' : /^ar(?:-|$)/i.test(navigator.language) ? 'ar' : /^ru(?:-|$)/i.test(navigator.language) ? 'ru' : 'en';
+  const locale = /^pt(?:-|$)/i.test(navigator.language) ? 'pt-BR' : /^ar(?:-|$)/i.test(navigator.language) ? 'ar' : /^ru(?:-|$)/i.test(navigator.language) ? 'ru' : /^ko(?:-|$)/i.test(navigator.language) ? 'ko' : 'en';
   const copy = (key, values = {}) => shareCopy[locale][key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
   const number = new Intl.NumberFormat(locale, {maximumFractionDigits: 1, numberingSystem: 'latn'});
   const byId = id => document.getElementById(id);

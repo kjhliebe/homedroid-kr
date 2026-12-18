@@ -20,3 +20,7 @@ site/media/homedroid-walkthrough.mp4
 
 # Local agent worktrees and settings
 .claude/
+
+# Signing key restored in CI only; never commit
+.signing/
+keystore.properties

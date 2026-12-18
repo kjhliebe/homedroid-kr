@@ -9,8 +9,9 @@ class Config(ctx: Context) {
     private val secrets = SecretStore(prefs)
 
     /**
-     * App language: [LocaleCore.SYSTEM] follows the phone, [LocaleCore.ENGLISH] and
-     * [LocaleCore.PORTUGUESE_BRAZIL] and [LocaleCore.ARABIC] pin it. Read by [MobileActivity] before the screen is built.
+     * App language: [LocaleCore.SYSTEM] follows the phone, while [LocaleCore.KOREAN],
+     * [LocaleCore.ENGLISH], [LocaleCore.PORTUGUESE_BRAZIL] and [LocaleCore.ARABIC] pin it.
+     * Fresh installs default to Korean in this edition (LocaleCore.DEFAULT). Read by [MobileActivity] before the screen is built.
      */
     var language: String
         get() = LocaleCore.normalize(prefs.getString("language", LocaleCore.DEFAULT))
