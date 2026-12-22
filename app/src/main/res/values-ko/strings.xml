@@ -172,7 +172,7 @@
     <string name="lock_use_pin">PIN 사용</string>
 
     <string name="settings_language">언어</string>
-    <string name="settings_language_body">휴대폰 앱 주요 화면의 언어입니다. 기본값은 한국어이며, English, Português (Brasil), العربية, 繁體中文（台灣）, Español, Русский도 사용할 수 있습니다. 대시보드와 도움말 페이지는 아직 일부 영어이고, 번역되지 않은 휴대폰 화면도 있습니다.</string>
+    <string name="settings_language_note">이 설정은 휴대폰 앱의 언어만 바꿉니다. 웹 대시보드는 지원되는 경우 브라우저 언어를 따릅니다.</string>
     <string name="settings_language_follows">시스템 기본값은 휴대폰 설정을 따릅니다(%1$s).</string>
     <string name="settings_language_system">시스템 기본값</string>
     <string name="settings_language_english">English</string>
